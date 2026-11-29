@@ -264,3 +264,9 @@ body.cargando .contenido { visibility: hidden; }
 }
 .tabla td.ruta-nombre { font-weight: 600; white-space: nowrap; }
 .tabla td.observaciones { max-width: 22rem; color: var(--texto-suave); }
+
+/* ---------- Programación ---------- */
+.rejilla select { appearance: auto; }
+.rejilla option:disabled { color: #8a949b; }
+.tabla td.nowrap { white-space: nowrap; }
+.filtros input[type="date"], .rejilla input[type="date"], .rejilla input[type="time"] { min-height: 2.4rem; }

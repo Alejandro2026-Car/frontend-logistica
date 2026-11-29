@@ -4,6 +4,7 @@ const SECCIONES = [
     { clave: 'conductores', texto: 'Conductores', href: 'conductores.html' },
     { clave: 'vehiculos',   texto: 'Vehículos',   href: 'vehiculos.html' },
     { clave: 'rutas',       texto: 'Rutas',       href: 'rutas.html' },
+    { clave: 'programacion', texto: 'Programación', href: 'programaciones.html' },
     { clave: 'viajes',      texto: 'Viajes',      href: null }
 ];
 

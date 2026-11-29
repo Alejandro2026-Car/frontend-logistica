@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Programación · LogiTrans Express</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="pagina-panel cargando">
+    <div id="barra"></div>
+
+    <main class="contenido contenido--ancho">
+        <div class="encabezado-modulo">
+            <div>
+                <h1>Programación de viajes</h1>
+                <p class="contenido__intro">Asigna un conductor y un vehículo a una ruta, con fecha y hora de salida.</p>
+            </div>
+            <button type="button" id="btn-nuevo" class="boton">Programar viaje</button>
+        </div>
+
+        <form id="form-filtros" class="filtros">
+            <div>
+                <label for="f-conductor">Conductor</label>
+                <select id="f-conductor"><option value="">Todos</option></select>
+            </div>
+            <div>
+                <label for="f-vehiculo">Vehículo</label>
+                <select id="f-vehiculo"><option value="">Todos</option></select>
+            </div>
+            <div>
+                <label for="f-estado">Estado</label>
+                <select id="f-estado">
+                    <option value="">Todos</option>
+                    <option value="programado">Programado</option>
+                    <option value="en_transito">En tránsito</option>
+                    <option value="retrasado">Retrasado</option>
+                    <option value="finalizado">Finalizado</option>
+                    <option value="cancelado">Cancelado</option>
+                </select>
+            </div>
+            <div>
+                <label for="f-fecha">Fecha de salida</label>
+                <input type="date" id="f-fecha">
+            </div>
+            <div class="filtros__botones">
+                <button type="submit" class="boton">Buscar</button>
+                <button type="button" id="btn-limpiar" class="boton boton--secundario">Limpiar</button>
+            </div>
+        </form>
+
+        <div id="aviso" class="aviso" role="alert" aria-live="polite" hidden></div>
+
+        <div class="tabla-contenedor">
+            <table id="tabla-programaciones" class="tabla">
+                <thead>
+                    <tr>
+                        <th>Salida</th>
+                        <th>Ruta</th>
+                        <th>Conductor</th>
+                        <th>Vehículo</th>
+                        <th>Llegada estimada</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="cuerpo-tabla"></tbody>
+            </table>
+            <p id="sin-resultados" class="sin-resultados" hidden>No hay viajes que coincidan con la búsqueda.</p>
+        </div>
+    </main>
+
+    <dialog id="dialogo-programacion" class="dialogo">
+        <form id="form-programacion" class="formulario formulario--dialogo" novalidate>
+            <h2 id="titulo-dialogo">Programar viaje</h2>
+            <input type="hidden" id="programacion-id">
+
+            <div class="rejilla">
+                <div class="rejilla__ancho">
+                    <label for="ruta_id">Ruta</label>
+                    <select id="ruta_id"></select>
+                    <span class="campo-error" id="error-ruta_id"></span>
+                </div>
+                <div>
+                    <label for="conductor_id">Conductor</label>
+                    <select id="conductor_id"></select>
+                    <span class="campo-error" id="error-conductor_id"></span>
+                </div>
+                <div>
+                    <label for="vehiculo_id">Vehículo</label>
+                    <select id="vehiculo_id"></select>
+                    <span class="campo-error" id="error-vehiculo_id"></span>
+                </div>
+                <div>
+                    <label for="fecha_salida">Fecha de salida</label>
+                    <input type="date" id="fecha_salida">
+                    <span class="campo-error" id="error-fecha_salida"></span>
+                </div>
+                <div>
+                    <label for="hora_salida">Hora de salida</label>
+                    <input type="time" id="hora_salida">
+                    <span class="campo-error" id="error-hora_salida"></span>
+                </div>
+                <div class="rejilla__ancho">
+                    <label for="fecha_estimada_llegada">Fecha estimada de llegada</label>
+                    <input type="date" id="fecha_estimada_llegada">
+                    <span class="campo-error" id="error-fecha_estimada_llegada"></span>
+                </div>
+                <div class="rejilla__ancho">
+                    <label for="observaciones">Observaciones (opcional)</label>
+                    <textarea id="observaciones" rows="3" maxlength="500"></textarea>
+                    <span class="campo-error" id="error-observaciones"></span>
+                </div>
+            </div>
+
+            <div class="dialogo__botones">
+                <button type="button" id="btn-cancelar" class="boton boton--secundario">Cancelar</button>
+                <button type="submit" id="btn-guardar" class="boton">Guardar</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script type="module" src="js/controllers/ProgramacionesController.js"></script>
+</body>
+</html>
