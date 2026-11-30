@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Viajes · LogiTrans Express</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="pagina-panel cargando">
+    <div id="barra"></div>
+
+    <main class="contenido contenido--ancho">
+        <div class="encabezado-modulo">
+            <div>
+                <h1>Viajes y seguimiento</h1>
+                <p class="contenido__intro">Inicia, sigue y cierra los viajes programados. Los viajes nuevos se crean en <a href="programaciones.html">Programación</a>.</p>
+            </div>
+        </div>
+
+        <form id="form-filtros" class="filtros">
+            <div>
+                <label for="f-estado">Estado</label>
+                <select id="f-estado">
+                    <option value="">Todos</option>
+                    <option value="programado">Programado</option>
+                    <option value="en_transito">En tránsito</option>
+                    <option value="retrasado">Retrasado</option>
+                    <option value="finalizado">Finalizado</option>
+                    <option value="cancelado">Cancelado</option>
+                </select>
+            </div>
+            <div>
+                <label for="f-fecha">Fecha de salida</label>
+                <input type="date" id="f-fecha">
+            </div>
+            <div class="filtros__botones">
+                <button type="submit" class="boton">Buscar</button>
+                <button type="button" id="btn-limpiar" class="boton boton--secundario">Limpiar</button>
+            </div>
+        </form>
+
+        <div id="aviso" class="aviso" role="alert" aria-live="polite" hidden></div>
+
+        <div class="tabla-contenedor">
+            <table id="tabla-viajes" class="tabla">
+                <thead>
+                    <tr>
+                        <th>Salida</th>
+                        <th>Ruta</th>
+                        <th>Conductor</th>
+                        <th>Vehículo</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="cuerpo-tabla"></tbody>
+            </table>
+            <p id="sin-resultados" class="sin-resultados" hidden>No hay viajes que coincidan con la búsqueda.</p>
+        </div>
+    </main>
+
+    <!-- Registrar novedad -->
+    <dialog id="dialogo-novedad" class="dialogo">
+        <form id="form-novedad" class="formulario formulario--dialogo" novalidate>
+            <h2>Registrar novedad</h2>
+            <p class="dialogo__contexto" id="novedad-viaje"></p>
+
+            <label for="tipo_novedad">Tipo de novedad</label>
+            <select id="tipo_novedad" class="campo-select">
+                <option value="">Seleccione…</option>
+                <option value="retraso">Retraso</option>
+                <option value="incidente">Incidente</option>
+                <option value="observacion">Observación</option>
+                <option value="cambio_operativo">Cambio operativo</option>
+            </select>
+            <span class="campo-error" id="error-tipo"></span>
+
+            <label for="descripcion_novedad">Descripción</label>
+            <textarea id="descripcion_novedad" rows="3" maxlength="500"></textarea>
+            <span class="campo-error" id="error-descripcion"></span>
+
+            <div class="dialogo__botones">
+                <button type="button" id="btn-cancelar-novedad" class="boton boton--secundario">Cancelar</button>
+                <button type="submit" class="boton">Registrar</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- Finalizar / cancelar (pide una observación o un motivo) -->
+    <dialog id="dialogo-motivo" class="dialogo">
+        <form id="form-motivo" class="formulario formulario--dialogo" novalidate>
+            <h2 id="motivo-titulo">Cancelar viaje</h2>
+            <p class="dialogo__contexto" id="motivo-viaje"></p>
+
+            <label for="motivo-texto" id="motivo-etiqueta">Motivo</label>
+            <textarea id="motivo-texto" rows="3" maxlength="500"></textarea>
+            <span class="campo-error" id="error-motivo"></span>
+
+            <div class="dialogo__botones">
+                <button type="button" id="btn-cancelar-motivo" class="boton boton--secundario">Volver</button>
+                <button type="submit" id="btn-confirmar-motivo" class="boton">Confirmar</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- Historial -->
+    <dialog id="dialogo-historial" class="dialogo">
+        <div class="formulario formulario--dialogo">
+            <h2>Historial del viaje</h2>
+            <p class="dialogo__contexto" id="historial-viaje"></p>
+            <ol id="historial-lista" class="historial"></ol>
+            <div class="dialogo__botones">
+                <button type="button" id="btn-cerrar-historial" class="boton">Cerrar</button>
+            </div>
+        </div>
+    </dialog>
+
+    <script type="module" src="js/controllers/ViajesController.js"></script>
+</body>
+</html>

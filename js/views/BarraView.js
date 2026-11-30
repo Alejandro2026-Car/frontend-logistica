@@ -5,7 +5,7 @@ const SECCIONES = [
     { clave: 'vehiculos',   texto: 'Vehículos',   href: 'vehiculos.html' },
     { clave: 'rutas',       texto: 'Rutas',       href: 'rutas.html' },
     { clave: 'programacion', texto: 'Programación', href: 'programaciones.html' },
-    { clave: 'viajes',      texto: 'Viajes',      href: null }
+    { clave: 'viajes',      texto: 'Viajes',      href: 'viajes.html' }
 ];
 
 export const BarraView = {

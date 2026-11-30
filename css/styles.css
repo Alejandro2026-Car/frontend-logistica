@@ -270,3 +270,36 @@ body.cargando .contenido { visibility: hidden; }
 .rejilla option:disabled { color: #8a949b; }
 .tabla td.nowrap { white-space: nowrap; }
 .filtros input[type="date"], .rejilla input[type="date"], .rejilla input[type="time"] { min-height: 2.4rem; }
+
+/* ---------- Viajes y seguimiento ---------- */
+.contenido__intro a { color: var(--senal); }
+.dialogo__contexto { margin: -.4rem 0 1rem; color: var(--texto-suave); }
+.formulario--dialogo label { margin-top: .25rem; }
+.formulario--dialogo textarea, .campo-select {
+    font: inherit;
+    width: 100%;
+    padding: .55rem .65rem;
+    margin-bottom: .1rem;
+    background: var(--blanco);
+    border: 1px solid #aeb8b5;
+    border-radius: 4px;
+}
+.boton--peligro-solido { background: var(--rojo); }
+.boton--peligro-solido:hover { background: #8f2c24; }
+
+.historial { list-style: none; margin: 0; padding: 0; max-height: 22rem; overflow-y: auto; }
+.historial li { position: relative; padding: .1rem 0 1.1rem 1.25rem; border-left: 3px solid var(--linea); margin-left: .4rem; }
+.historial li::before {
+    content: '';
+    position: absolute;
+    left: -.55rem; top: .3rem;
+    width: .8rem; height: .8rem;
+    background: var(--senal);
+    border: 2px solid var(--blanco);
+    border-radius: 50%;
+}
+.historial__fecha { font-size: .85rem; color: var(--texto-suave); }
+.historial__encabezado { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin: .15rem 0; }
+.historial__texto { margin: 0; }
+.historial__vacio { border-left: 0 !important; color: var(--texto-suave); }
+.etiqueta-tipo { padding: .1rem .5rem; font-size: .75rem; font-weight: 600; color: var(--texto); background: #e4e8e7; border-radius: 4px; }
