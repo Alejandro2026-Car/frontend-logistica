@@ -5,6 +5,21 @@ export const DashboardView = {
         document.body.classList.remove('cargando');
     },
 
+    /** Muestra las cifras del resumen; las que no se pudieron obtener quedan como "—". */
+    mostrarResumen(r) {
+        const poner = (id, valor, sufijo = '') => {
+            document.getElementById(id).textContent = valor === null ? '—' : valor + sufijo;
+        };
+
+        poner('r-conductores', r.conductoresDisponibles);
+        poner('r-conductores-total', r.conductoresTotal, ' en total');
+        poner('r-vehiculos', r.vehiculosDisponibles);
+        poner('r-vehiculos-total', r.vehiculosTotal, ' en total');
+        poner('r-programados', r.viajesProgramados);
+        poner('r-en-curso', r.viajesEnCurso);
+        poner('r-retrasados', r.viajesRetrasados, ' retrasados');
+    },
+
     /** Crea la fila de un servicio y devuelve una función para actualizar su estado. */
     agregarServicio(modulo) {
         const lista = document.getElementById('lista-servicios');

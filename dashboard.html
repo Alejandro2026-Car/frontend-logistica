@@ -14,6 +14,27 @@
 
     <main class="contenido">
         <h1 id="saludo">Hola</h1>
+
+        <section class="resumen" aria-label="Resumen operativo">
+            <div class="resumen__dato">
+                <span class="resumen__numero" id="r-conductores">—</span>
+                <span class="resumen__texto">conductores disponibles<small id="r-conductores-total"></small></span>
+            </div>
+            <div class="resumen__dato">
+                <span class="resumen__numero" id="r-vehiculos">—</span>
+                <span class="resumen__texto">vehículos disponibles<small id="r-vehiculos-total"></small></span>
+            </div>
+            <div class="resumen__dato">
+                <span class="resumen__numero" id="r-programados">—</span>
+                <span class="resumen__texto">viajes programados</span>
+            </div>
+            <div class="resumen__dato">
+                <span class="resumen__numero" id="r-en-curso">—</span>
+                <span class="resumen__texto">viajes en curso<small id="r-retrasados"></small></span>
+            </div>
+        </section>
+
+        <h2 class="subtitulo">Servicios</h2>
         <p class="contenido__intro">Estado de los servicios que alimentan el sistema.</p>
         <ul id="lista-servicios" class="servicios" aria-live="polite"></ul>
     </main>
