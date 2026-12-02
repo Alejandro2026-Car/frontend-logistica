@@ -1,10 +1,14 @@
 // CONTROLADOR: pantalla de login (index.html)
 import { SesionModel } from '../models/SesionModel.js';
 import { LoginView } from '../views/LoginView.js';
+import { tomarAviso } from '../services/AlmacenSesion.js';
 
 if (SesionModel.hayToken()) {
     window.location.replace('dashboard.html');
 } else {
+    const aviso = tomarAviso();
+    if (aviso) LoginView.mostrarAviso(aviso, 'info');
+
     LoginView.formulario().addEventListener('submit', async (evento) => {
         evento.preventDefault();
         LoginView.ocultarAviso();

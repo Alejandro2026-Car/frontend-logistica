@@ -1,6 +1,6 @@
 // Cliente HTTP para los microservicios (usa fetch)
 import { CONFIG } from '../config.js';
-import { obtenerToken, limpiarSesion } from './AlmacenSesion.js';
+import { obtenerToken, limpiarSesion, guardarAviso } from './AlmacenSesion.js';
 
 /**
  * @param {string} servicio  clave de CONFIG.SERVICIOS (auth, conductores, ...)
@@ -31,6 +31,7 @@ export async function llamarApi(servicio, ruta, { metodo = 'GET', cuerpo = null,
 
         // Token vencido o inválido en una pantalla protegida: volver al login
         if (respuesta.status === 401 && conToken) {
+            guardarAviso('Tu sesión terminó (venció o se inició en otro lugar). Ingresa de nuevo.');
             limpiarSesion();
             window.location.replace('index.html');
         }

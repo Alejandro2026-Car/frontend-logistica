@@ -60,7 +60,7 @@ Usa dos viajes que hayas programado tú (no el viaje 1 del script, cuyo historia
 ## 7. Casos límite
 - [ ] Apagar `ms-conductores` y abrir **Programación**: aparece el aviso de que no se pudieron cargar las listas, sin romper la pantalla.
 - [ ] Apagar un servicio y volver al panel: ese servicio aparece en rojo ("Sin respuesta").
-- [ ] Iniciar sesión con `admin` en otra pestaña y volver a la primera: la sesión anterior se cierra y te lleva al login.
+- [ ] Iniciar sesión con `admin` en otra pestaña y volver a la primera: al hacer cualquier acción, te lleva al login con un aviso azul que explica que la sesión terminó.
 
 ## 8. Repositorios
 - [ ] `git status` no muestra `vendor/`, `composer.lock` ni `.env`.

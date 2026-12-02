@@ -328,3 +328,6 @@ body.cargando .contenido { visibility: hidden; }
 @media (max-width: 560px) {
     .resumen__dato { flex-basis: 50%; border-bottom: 1px solid var(--linea); }
 }
+
+/* ---------- Aviso informativo (por ejemplo, sesión cerrada sola) ---------- */
+.aviso--info { color: #0f4c80; background: #dce9f5; border-color: var(--senal); }

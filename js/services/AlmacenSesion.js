@@ -22,3 +22,17 @@ export function limpiarSesion() {
     localStorage.removeItem(CONFIG.CLAVE_TOKEN);
     localStorage.removeItem(CONFIG.CLAVE_USUARIO);
 }
+
+// Mensaje que se muestra en el login cuando la sesión se cerró sola (por ejemplo, se inició en otro lugar)
+const CLAVE_AVISO = 'logitrans_aviso';
+
+export function guardarAviso(texto) {
+    sessionStorage.setItem(CLAVE_AVISO, texto);
+}
+
+/** Devuelve el aviso pendiente (si hay) y lo borra para que se muestre una sola vez. */
+export function tomarAviso() {
+    const texto = sessionStorage.getItem(CLAVE_AVISO);
+    sessionStorage.removeItem(CLAVE_AVISO);
+    return texto;
+}
