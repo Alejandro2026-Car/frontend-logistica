@@ -2,6 +2,28 @@
 
 Frontend de **LogiTrans Express** con HTML5, CSS3 y JavaScript Vanilla (módulos ES, sin frameworks), organizado en **MVC**.
 
+## Requisitos
+
+- El **backend** (`backend-logistica`) instalado y con los 5 microservicios encendidos (puertos 8001 a 8005).
+- Un navegador actual (Chrome, Edge o Firefox).
+- **VS Code con la extensión Live Server**, o PHP para usar el servidor integrado.
+
+## Primer uso
+
+1. Encender MySQL y los microservicios (ver el README del backend).
+2. Abrir el frontend (sección *Ejecutar*).
+3. Entrar con `admin` / `admin123` (o `logistica` / `logistica123`).
+4. El panel debe mostrar los 5 servicios en verde. Si alguno aparece en rojo ("Sin respuesta"), ese servicio no está encendido.
+
+## Solución de problemas
+
+| Síntoma | Causa y solución |
+|---|---|
+| Página en blanco o errores de módulos en la consola (`F12`) | Se abrió el HTML con doble clic. Use Live Server o `php -S localhost:5500`. |
+| "No se pudo conectar con el servicio de …" | Ese microservicio no está encendido, o su puerto no coincide con `js/config.js`. |
+| Vuelve al login con un aviso azul | La sesión terminó: venció o se inició con el mismo usuario en otro lugar. |
+| Las listas de Programación salen vacías | Faltan `ms-conductores`, `ms-vehiculos` o `ms-rutas`. |
+
 ## Ejecutar
 
 Abrir la carpeta con VS Code y usar **Live Server** (clic derecho en `index.html` → *Open with Live Server*),
