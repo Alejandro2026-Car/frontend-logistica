@@ -4,7 +4,7 @@ Frontend de **LogiTrans Express** con HTML5, CSS3 y JavaScript Vanilla (módulos
 
 ## Requisitos
 
-- El **backend** (`backend-logistica`) instalado y con los 5 microservicios encendidos (puertos 8001 a 8005).
+- El **backend** (`backend-logistica`) instalado, con la base de datos `db_logistica` importada y los 5 microservicios encendidos (puertos 8001 a 8005).
 - Un navegador actual (Chrome, Edge o Firefox).
 - **VS Code con la extensión Live Server**, o PHP para usar el servidor integrado.
 

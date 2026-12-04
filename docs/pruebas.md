@@ -1,6 +1,6 @@
 # Lista de pruebas de punta a punta
 
-Marca cada punto al probarlo. Antes de empezar: MySQL encendido, `php verificar_entorno.php` sin `[FALLA]`,
+Marca cada punto al probarlo. Antes de empezar: MySQL encendido, la base `db_logistica` importada (`database/schema.sql` del backend), `php verificar_entorno.php` sin `[FALLA]`,
 los 5 servicios iniciados y el frontend abierto con Live Server (usuario `admin` / `admin123`).
 
 > Cada usuario tiene **un solo token**: si entras con `admin` en el navegador y también en REST Client, el
