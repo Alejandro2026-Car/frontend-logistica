@@ -55,6 +55,21 @@ el modelo consulta al microservicio → el controlador entrega el resultado a la
 
 Lista de comprobación de punta a punta en [docs/pruebas.md](docs/pruebas.md).
 
+## Cumplimiento del enunciado (sección 9)
+
+| Requisito del frontend | Dónde |
+|---|---|
+| Consumir APIs REST con `fetch` | `js/services/ApiService.js` |
+| Formularios dinámicos | Ventanas de formulario de cada módulo (`js/views/*View.js`), con listas que se llenan desde la API |
+| Mensajes de éxito y de error | Avisos de cada pantalla y errores bajo cada campo (`aviso`, `campo-error`) |
+| Manejar la autenticación y almacenar el token | `js/models/SesionModel.js` y `js/services/AlmacenSesion.js` (`localStorage`); `SesionGuard.js` protege las páginas |
+| Renderizar la información de las APIs | Tablas, panel y línea de tiempo en `js/views` |
+| Navegación entre módulos | `js/views/BarraView.js` |
+| Validar información básica en el cliente | Método `validar` de cada modelo (`js/models`) |
+| Estados visuales de viajes y programación | Etiquetas de color por estado (`.badge--*` en `css/styles.css`) |
+
+El detalle de los endpoints y de los requisitos del backend está en `backend-logistica` (`ENDPOINTS.md` y `CUMPLIMIENTO.md`).
+
 ## Avance
 
 - [x] Login y cierre de sesión contra ms-auth
